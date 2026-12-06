@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ARDiGA · Consulta ICID</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="ARDiGA consulta">
+      <span class="brand-mark">A</span>
+      <span>ARDiGA <small>CONSULTA ICID</small></span>
+    </a>
+    <div class="connection"><span id="connection-dot" class="dot"></span><span id="connection-text">Comprobando API…</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">PILOTO · INGENIERÍA CIVIL INDUSTRIAL</p>
+      <h1>Consulta la normativa ICID</h1>
+      <p>Pregunta sobre los decretos publicados. Las respuestas incluyen citas para que puedas comprobar la evidencia.</p>
+    </section>
+
+    <section class="query-card" aria-labelledby="query-title">
+      <form id="ask-form">
+        <label id="query-title" for="query">Tu consulta</label>
+        <textarea id="query" name="query" minlength="3" maxlength="6000" rows="4" placeholder="Ej.: ¿Qué resolución define el plan de estudios aplicable a la cohorte 202410?" required></textarea>
+      <div class="form-row">
+          <label class="topk-label" for="top-k">Evidencias <select id="top-k"><option>5</option><option selected>8</option><option>10</option><option>15</option><option>20</option></select></label>
+          <span class="usage" id="usage">Consultas de hoy: —</span>
+        <a class="export" href="/api/metrics.csv" download="ardiga-query-metrics.csv">Exportar métricas</a>
+          <button id="submit" type="submit"><span>Consultar</span><span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <p class="privacy">El registro local conserva fecha, latencia, resultado y número de citas; no guarda el texto de la pregunta.</p>
+    </section>
+
+    <section id="error" class="notice error" role="alert" hidden></section>
+    <section id="loading" class="loading" hidden><span class="spinner"></span><span>Buscando evidencia en Neo4j y preparando respuesta…</span></section>
+    <section id="result" class="result" hidden>
+      <div class="answer-card"><p class="eyebrow">RESPUESTA</p><div id="answer" class="answer"></div></div>
+      <div class="citations-heading"><div><p class="eyebrow">TRAZABILIDAD</p><h2>Evidencia consultada</h2></div><span id="citation-count" class="count"></span></div>
+      <div id="citations" class="citations"></div>
+    </section>
+    <section class="hint"><span class="hint-icon">i</span><p>Esta aplicación es un prototipo de evaluación. Verifica las citas y la vigencia directamente en los documentos oficiales antes de usar una respuesta como fundamento académico.</p></section>
+  </main>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

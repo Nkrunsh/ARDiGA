@@ -1,0 +1,13 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["pull", "${_CACHE_IMAGE}"]
+    allowFailure: true
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "--cache-from=${_CACHE_IMAGE}", "-t", "${_IMAGE}", "."]
+  - name: gcr.io/cloud-builders/docker
+    args: ["push", "${_IMAGE}"]
+images:
+  - "${_IMAGE}"
+logsBucket: "${_LOGS_BUCKET}"
+options:
+  logging: GCS_ONLY

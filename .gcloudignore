@@ -1,0 +1,18 @@
+# Keep Cloud Build source limited to the runtime and its deployment contract.
+.git/
+.venv/
+venv*/
+__pycache__/
+.ardiga-local/
+*.py[cod]
+*.ipynb
+*.pdf
+*.yaml
+*.yml
+*.pem
+Carreras Decretos/**
+docs/**
+examples/**
+neo4j/**
+tests/**
+*.code-workspace

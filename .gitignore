@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv*/
+.ardiga-local/
+.env
+.env.*
+*.pem
+Carreras Decretos/ICID/*.pdf

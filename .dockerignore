@@ -1,0 +1,14 @@
+.git
+.venv
+venv*
+__pycache__
+*.py[cod]
+*.ipynb
+Carreras Decretos
+*.pdf
+*.yaml
+*.yml
+*.pem
+docs
+examples
+neo4j

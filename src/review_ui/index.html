@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ARDiGA · Revisión ICID</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="ARDiGA revisión">
+      <span class="brand-mark">A</span>
+      <span>ARDiGA <small>REVISIÓN ICID</small></span>
+    </a>
+    <div class="identity"><span class="identity-dot"></span><span id="reviewer">Cuenta autorizada</span></div>
+  </header>
+
+  <main class="layout">
+    <aside class="queue-panel">
+      <div class="queue-heading">
+        <div>
+          <p class="eyebrow">CONTROL DOCUMENTAL</p>
+          <h1>Por revisar</h1>
+        </div>
+        <span class="count" id="queue-count">0</span>
+      </div>
+      <label class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Buscar documento o resolución" autocomplete="off">
+      </label>
+      <div class="queue-list" id="queue-list" aria-live="polite">
+        <div class="empty-state">Cargando documentos…</div>
+      </div>
+      <div class="queue-foot">Piloto · Ingeniería Civil Industrial</div>
+    </aside>
+
+    <section class="workspace" id="workspace">
+      <div class="welcome-card">
+        <div class="welcome-icon">✓</div>
+        <p class="eyebrow">REVISIÓN HUMANA</p>
+        <h2>Selecciona un documento</h2>
+        <p>Verás los valores extraídos, sus referencias de evidencia y los elementos que requieren atención. La fuente original y sus citas se conservan sin cambios.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
